@@ -12,11 +12,11 @@ function waitForRender(): Promise<void> {
   });
 }
 
-function exportFilename(): string {
+function exportFilename(prefix: string): string {
   const date = new Date();
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
-  return `reverse-1999-box-${date.getFullYear()}-${month}-${day}.jpg`;
+  return `${prefix}-${date.getFullYear()}-${month}-${day}.jpg`;
 }
 
 function download(url: string, filename: string): void {
@@ -38,7 +38,9 @@ export interface ExportJobBinding<Snapshot>
 }
 
 /** React adapter for the browser export job; App only supplies a snapshot. */
-export function useExportJob<Snapshot>(): ExportJobBinding<Snapshot> {
+export function useExportJob<Snapshot>(
+  filenamePrefix = "reverse-1999-box"
+): ExportJobBinding<Snapshot> {
   const targetRef = useRef<HTMLDivElement | null>(null);
   const jobRef = useRef<ExportJob<Snapshot> | null>(null);
 
@@ -53,7 +55,7 @@ export function useExportJob<Snapshot>(): ExportJobBinding<Snapshot> {
       createObjectUrl: (blob) => URL.createObjectURL(blob),
       revokeObjectUrl: (url) => URL.revokeObjectURL(url),
       download,
-      filename: exportFilename,
+      filename: () => exportFilename(filenamePrefix),
       setTimer: (callback, delayMs) => setTimeout(callback, delayMs),
       clearTimer: (timer) => clearTimeout(timer),
     });

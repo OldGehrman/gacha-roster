@@ -1,0 +1,160 @@
+/* ============================================================
+   "All" page — one section per game
+   ============================================================ */
+
+.all-section__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+
+  margin: 0 18px;
+  padding: 18px 0 8px;
+
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.all-section__header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.all-section__count {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--ink-secondary);
+}
+
+/* the grid already has 18px of padding; the header supplies the top spacing */
+.all-section .character-grid {
+  padding-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .all-section__header {
+    margin: 0 10px;
+    padding-top: 14px;
+  }
+
+  .all-section__header h2 {
+    font-size: 18px;
+  }
+}
+
+/* The right side of the top bar is empty here: keep Future Sight centered */
+@media (min-width: 641px) {
+  .all-page .page-topbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .all-page .page-topbar .lang-switcher {
+    justify-self: start;
+  }
+}
+
+/* ---------- Combined export (off-screen layer rendered to JPG) ---------- */
+
+.all-export__section + .all-export__section {
+  margin-top: 28px;
+}
+
+.all-export__header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.all-export__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.all-export__user-id {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: #62584c;
+}
+
+.all-export__count {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--ink-secondary);
+}
+
+/* sections line up with their title instead of centering a short last grid */
+.all-export__grid {
+  justify-content: start;
+}
+
+/* ---------- "Choose games to export" dialog ---------- */
+
+.export-picker {
+  min-width: 320px;
+}
+
+.export-picker__list {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-light);
+}
+
+.export-picker__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--border-light);
+  cursor: pointer;
+}
+
+.export-picker__option[data-empty="true"] {
+  cursor: default;
+  color: var(--ink-muted);
+}
+
+.export-picker__option input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent-primary);
+}
+
+.export-picker__name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+.export-picker__count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.export-picker__option[data-empty="true"] .export-picker__count {
+  color: var(--ink-muted);
+}
+
+/* square resonator icons (Wuthering Waves) in the combined image */
+.all-export__grid--square .export-card__image-frame::before {
+  padding-bottom: 100%;
+}
+
+.all-export__grid--square .export-card__image {
+  object-position: 50% 20%;
+}

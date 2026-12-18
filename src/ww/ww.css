@@ -1,0 +1,55 @@
+/* ============================================================
+   Wuthering Waves page — only what differs from the shared card styles
+   ============================================================ */
+
+@import "../styles/tiers.css";
+
+/* Resonator icons are square (256x256), unlike the tall standing art of the other games */
+.ww-page .character-card__image-frame {
+  aspect-ratio: 1;
+}
+
+.ww-page .character-card__image {
+  object-position: 50% 20%;
+}
+
+/* six chain nodes need a tighter badge than the five of the other games */
+.portray-badge--six {
+  gap: 3px;
+}
+
+.portray-badge--six .portray-badge__segment {
+  width: 10px;
+}
+
+@media (max-width: 640px) {
+  .character-card .portray-badge--six .portray-badge__segment {
+    width: 8px;
+  }
+}
+
+/* The export layer lives outside .ww-page's selector scope */
+.ww-export .export-card__image-frame::before {
+  padding-bottom: 100%;
+}
+
+.ww-export .export-card__image {
+  object-position: 50% 20%;
+}
+
+/* More controls than the other games: let the bar wrap into rows */
+.ww-control-bar {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+
+.ww-control-bar__break {
+  flex-basis: 100%;
+  height: 0;
+}
+
+@media (max-width: 640px) {
+  .ww-control-bar .segmented-control {
+    flex-wrap: wrap;
+  }
+}

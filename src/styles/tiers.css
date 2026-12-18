@@ -1,0 +1,45 @@
+/* ============================================================
+   Rarity backdrops for games whose portraits are transparent
+   (Reverse: 1999 art has its own background baked in).
+   A frame opts in with data-tier="<game>-<rarity>".
+   ============================================================ */
+
+/* Arknights: the in-game rarity colors */
+[data-tier="ak-6"] {
+  --tier-bg: linear-gradient(165deg, #ffc072 0%, #e8843a 52%, #9c4a22 100%);
+}
+[data-tier="ak-5"] {
+  --tier-bg: linear-gradient(165deg, #ffe88f 0%, #e6b843 52%, #9a7320 100%);
+}
+[data-tier="ak-4"] {
+  --tier-bg: linear-gradient(165deg, #d3c0f4 0%, #9a80d0 52%, #5c4590 100%);
+}
+[data-tier="ak-3"] {
+  --tier-bg: linear-gradient(165deg, #a9d8f7 0%, #66a8dc 52%, #34668f 100%);
+}
+[data-tier="ak-2"] {
+  --tier-bg: linear-gradient(165deg, #c2e6ab 0%, #86bd70 52%, #4c7640 100%);
+}
+[data-tier="ak-1"] {
+  --tier-bg: linear-gradient(165deg, #dcdcdc 0%, #a3a3a3 52%, #666666 100%);
+}
+
+/* Wuthering Waves: gold 5-star, purple 4-star */
+[data-tier="ww-5"] {
+  --tier-bg: linear-gradient(165deg, #fbe7a3 0%, #e0b24a 52%, #94702a 100%);
+}
+[data-tier="ww-4"] {
+  --tier-bg: linear-gradient(165deg, #dccaf7 0%, #a283d6 52%, #5f4694 100%);
+}
+
+.character-card__image-frame[data-tier],
+.export-card__image-frame[data-tier] {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.1)),
+    var(--tier-bg);
+}
+
+/* not owned: the backdrop fades to grey like the art does */
+.character-card[data-owned="false"] .character-card__image-frame[data-tier] {
+  filter: grayscale(1) contrast(0.92);
+}

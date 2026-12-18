@@ -1,0 +1,86 @@
+/* ============================================================
+   App shell — game tabs and the credits line shared by both pages
+   ============================================================ */
+
+.game-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+
+  width: min(100% - 32px, 1480px);
+  margin: 16px auto -12px;
+  position: relative;
+  z-index: 2;
+}
+
+.game-tabs button {
+  min-height: 34px;
+  padding: 0 20px;
+
+  border: 1px solid var(--border-primary);
+  border-right-width: 0;
+  background: var(--surface-muted);
+  color: var(--ink-secondary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.game-tabs button:first-child {
+  border-radius: var(--radius-control) 0 0 var(--radius-control);
+}
+
+.game-tabs button:last-child {
+  border-right-width: 1px;
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+}
+
+.game-tabs button[data-active="true"] {
+  background: var(--surface-dark);
+  color: var(--ink-inverse);
+}
+
+.game-tabs button:hover:not([data-active="true"]) {
+  color: var(--ink-primary);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.game-tabs button:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.game-loading {
+  min-height: 60vh;
+}
+
+/* ---------- Credits line (replaces the old author banner) ---------- */
+
+.page-credits {
+  display: block;
+  text-align: center;
+}
+
+.page-credits p {
+  margin: 0 auto;
+  max-width: 760px;
+
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.page-credits a {
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 640px) {
+  .game-tabs {
+    width: calc(100% - 16px);
+    margin-top: 10px;
+  }
+}

@@ -168,12 +168,18 @@
   gap: 8px;
 }
 
-/* ---------- 平板：允許換行（spec §25） ---------- */
+/* ---------- 允許換行（spec §25）----------
+   原本只在 <1200px 才換行，但內容在約 1200–1400px 之間一列放不下，
+   會把 ID 欄位擠到只剩幾個字、輸出按鈕斷成兩行。改為任何寬度都可換行，
+   空間足夠時仍維持單列。 */
 
-@media (max-width: 1199px) {
-  .control-bar {
-    flex-wrap: wrap;
-  }
+.control-bar {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+
+.control-bar .button {
+  white-space: nowrap;
 }
 
 /* ---------- 手機換行（spec §12.1、§25） ---------- */
